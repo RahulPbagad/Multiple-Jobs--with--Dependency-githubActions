@@ -1,0 +1,51 @@
+# Practical 4: Multiple Jobs with Dependency
+# Scenario
+
+# Job 1
+# Build Application
+# Wait 10 seconds
+# Print Build Successful
+
+# Job 2
+# Runs only after Job 1 succeeds
+# Deploy Application
+# Wait 5 seconds
+# Print Deployment Successful
+
+name: multiple jobs
+
+on: 
+    push:
+jobs: 
+  
+    build:                                    #  job 1
+        runs-on: ubuntu-latest
+
+        steps: 
+
+          - name : building application
+            run  : echo "building app"
+
+          - name : wait
+            run  : sleep 10
+
+          - name : build successfull
+            run  : echo "build successful"
+   
+    deploy :                                #  job 2
+
+        needs   : build
+        runs-on : ubuntu-latest
+
+        steps: 
+
+         - name : deploy app
+           run  : echo "deployinf app"
+          
+         - name : wait
+           run  : sleep 5
+
+         - name : build successfull
+           run  : echo "build successfull"
+
+           
